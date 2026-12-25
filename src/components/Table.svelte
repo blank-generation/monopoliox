@@ -8,6 +8,7 @@
   import { forgetSession } from '../lib/sessions';
   import GameSheet from './GameSheet.svelte';
   import History from './History.svelte';
+  import HowItWorks from './HowItWorks.svelte';
   import MoneySheet from './MoneySheet.svelte';
   import PlayerRow from './PlayerRow.svelte';
   import Sheet from './Sheet.svelte';
@@ -20,7 +21,7 @@
   onDestroy(() => game.destroy());
 
   type Tab = 'wallet' | 'bank' | 'history';
-  type Open = { at: 'game' } | { at: 'request' } | { at: 'pay' | 'bankPay'; to: Player | null } | { at: 'handover' };
+  type Open = { at: 'game' } | { at: 'help' } | { at: 'request' } | { at: 'pay' | 'bankPay'; to: Player | null } | { at: 'handover' };
 
   let wanted = $state<Tab>('wallet');
   let open = $state.raw<Open | null>(null);
@@ -77,6 +78,7 @@
         <button class="invite" onclick={() => (open = { at: 'game' })} aria-label="Game {session.code}. Invite players and more">
           <span class="num">{session.code}</span> Invite
         </button>
+        <button class="invite" onclick={() => (open = { at: 'help' })}>Help</button>
         <span class="status" role="status">{game.connected ? '' : 'Reconnecting…'}</span>
       </div>
       {#if tab === 'bank'}
@@ -164,6 +166,8 @@
 
   {#if open?.at === 'game'}
     <GameSheet {game} {go} onclose={close} />
+  {:else if open?.at === 'help'}
+    <HowItWorks onclose={close} />
   {:else if open?.at === 'request'}
     <MoneySheet {game} title="Get money from the bank" verb={game.state.autoApprove ? 'Take' : 'Ask for'} color={BANK_COLOR} limit={null}
       toOp={(amount, note) => ({ type: 'request', amount, note })} onclose={close} />
@@ -201,7 +205,7 @@
   .bar { display: flex; align-items: center; gap: 12px; position: relative; z-index: 1; }
   .invite { min-height: 44px; padding: 0 14px; border-radius: 12px; background: rgb(0 0 0 / .28); font-weight: 650; }
   .invite span { margin-right: 6px; letter-spacing: .04em; }
-  .status { font-weight: 650; }
+  .status { font-weight: 650; text-shadow: 0 0 8px var(--mine), 0 0 3px var(--mine); }
   .name { margin-top: 26px; font-size: 19px; font-weight: 600; position: relative; z-index: 1; }
   .big { font-size: clamp(44px, 16vw, 72px); font-weight: 800; line-height: 1; letter-spacing: -.02em; position: relative; z-index: 1; text-shadow: 0 1px 12px var(--mine); }
   .words { font-size: 40px; max-width: 58%; }

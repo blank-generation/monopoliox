@@ -34,6 +34,14 @@ const { page: ben, context: benPhone } = await phone('ben', { colorScheme: 'dark
 
 await ana.goto(base);
 await shot(ana, '1-home');
+const help = async (page, button, name) => {
+  await page.getByRole('button', { name: button }).click();
+  await page.getByRole('dialog', { name: 'How it works' }).waitFor();
+  await shot(page, name);
+  await page.getByRole('button', { name: 'Close' }).click();
+  await page.getByRole('dialog').waitFor({ state: 'detached' });
+};
+await help(ana, 'How it works', '1b-help');
 await ana.getByRole('button', { name: 'Start a game' }).click();
 await ana.getByLabel('Your name').fill('Ana');
 await ana.getByRole('button', { name: 'Surprise me' }).click();
@@ -54,6 +62,8 @@ await ben.getByText('With Ana').waitFor();
 await ben.getByRole('button', { name: 'Animals' }).click();
 assert(await ben.getByRole('radio', { name: 'Fox, taken' }).isDisabled(), 'a taken piece can be picked');
 await ben.getByLabel('Your name').fill('Ben');
+await help(ben, 'See how it works', '2c-help-dark');
+assert.equal(await ben.getByLabel('Your name').inputValue(), 'Ben', 'help lost the form');
 await pick(ben, 'Water', 'Whale');
 await shot(ben, '2b-join-dark');
 await ben.getByRole('button', { name: 'Join game' }).click();
@@ -138,6 +148,8 @@ const seat = await ben.evaluate((c) => { const s = JSON.parse(localStorage['mono
 const { page: small } = await phone('small', { viewport: { width: 320, height: 568 } });
 await small.goto(base + seat);
 await balance(small, '2,000');
+await help(small, 'Help', '9b-help-small');
+await shot(small, '9c-small-wallet');
 assert(!small.url().includes('#'), 'the key stays in the address bar');
 await small.getByRole('button', { name: /Ana/ }).click();
 await shot(small, '9-small-pay');
@@ -168,6 +180,22 @@ assert.equal(await droid.getByText('Install the app').count(), 0, 'still offered
 await offer();
 await droid.evaluate(() => window.dispatchEvent(new Event('appinstalled')));
 await droid.getByText('Install the app').waitFor({ state: 'detached' });
+
+// A file that is briefly missing after a publish must not be saved, and the app must recover.
+await droid.evaluate(() => navigator.serviceWorker.ready);
+await droid.reload();
+const saved = await droid.evaluate(async () => {
+  await (await fetch('/assets/missing.js')).text();
+  const script = document.querySelector('script[type=module]').src;
+  await (await fetch(script)).text();
+  return { missing: !!(await caches.match('/assets/missing.js')), script: !!(await caches.match(script)) };
+});
+assert.deepEqual(saved, { missing: false, script: true });
+const fresh = await (await browser.newContext({ serviceWorkers: 'block' })).newPage();
+let blocked = 0;
+await fresh.route('**/assets/*.js', (route) => (blocked++ ? route.continue() : route.fulfill({ contentType: 'text/html', body: '<p>home</p>' })));
+await fresh.goto(base);
+await fresh.getByLabel('Join with a code').waitFor({ timeout: 8000 });
 
 await browser.close();
 assert.deepEqual(problems, []);

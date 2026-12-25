@@ -4,6 +4,7 @@
   import { ApiError, createGame, joinGame, previewGame } from '../lib/api';
   import { BANK_COLOR, colorOf, emojiOf, money } from '../lib/look';
   import { lastName, rememberName } from '../lib/sessions';
+  import HowItWorks from './HowItWorks.svelte';
   import PiecePicker from './PiecePicker.svelte';
 
   let { code, go, enter }: { code: string | null; go: (path: string) => void; enter: (s: Session, name: string) => void } = $props();
@@ -19,6 +20,7 @@
   let missing = $state('');
   let error = $state('');
   let busy = $state(false);
+  let help = $state(false);
 
   const taken = $derived(new Set(preview?.players.map((p) => p.piece)));
   const color = $derived(bankOnly || !piece ? BANK_COLOR : colorOf(piece));
@@ -101,11 +103,15 @@
         </label>
       {/if}
 
+      {#if code}<button type="button" class="text-button" onclick={() => (help = true)}>New to this? See how it works</button>{/if}
+
       <p class="error" role="alert" hidden={!error}>{error}</p>
       <button class="main" disabled={busy || (!!code && !preview)}>{busy ? 'One moment…' : code ? 'Join game' : 'Start game'}</button>
     </form>
   {/if}
 </main>
+
+{#if help}<HowItWorks onclose={() => (help = false)} />{/if}
 
 <style>
   header { position: relative; overflow: hidden; background: var(--mine); color: #fff; padding: calc(12px + env(safe-area-inset-top)) var(--side) 24px; transition: background .25s; }

@@ -12,6 +12,17 @@
   </head>
   <body>
     <div id="app"></div>
+    <script>
+      // Right after a publish, a new file can be missing for a few seconds. Try again, up to 3 times.
+      addEventListener('error', (event) => {
+        if (event.target.tagName !== 'SCRIPT') return;
+        const tries = Number(sessionStorage.getItem('reloads') || 0);
+        if (tries >= 3) return;
+        sessionStorage.setItem('reloads', tries + 1);
+        setTimeout(() => location.reload(), 2000);
+      }, true);
+      addEventListener('load', () => document.getElementById('app').firstChild && sessionStorage.removeItem('reloads'));
+    </script>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

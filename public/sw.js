@@ -1,11 +1,22 @@
 // Opens the app instantly on bad wifi. Game data always comes live from the server.
-const CACHE = 'app-v1';
+const CACHE = 'app-v2';
 
 self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
+self.addEventListener('activate', (event) =>
+  event.waitUntil(
+    (async () => {
+      for (const name of await caches.keys()) if (name !== CACHE) await caches.delete(name);
+      await self.clients.claim();
+    })(),
+  ),
+);
+
+const isPage = (response) => (response.headers.get('Content-Type') ?? '').includes('text/html');
 
 async function save(key, response) {
-  if (response.ok) await (await caches.open(CACHE)).put(key, response.clone());
+  // Cloudflare answers a missing file with the home page. Right after a publish that can
+  // happen to a real file for a few seconds, and saving it would break the app for good.
+  if (response.ok && isPage(response) === (key === '/')) await (await caches.open(CACHE)).put(key, response.clone());
   return response;
 }
 

@@ -2,12 +2,14 @@
   import { CODE_LENGTH, CODE_PATTERN } from '../../shared/protocol';
   import { install } from '../lib/install.svelte';
   import { listSessions } from '../lib/sessions';
+  import HowItWorks from './HowItWorks.svelte';
 
   let { go }: { go: (path: string) => void } = $props();
 
   const sessions = listSessions();
   let typed = $state('');
   let error = $state('');
+  let help = $state(false);
 
   function join(event: SubmitEvent) {
     event.preventDefault();
@@ -59,6 +61,8 @@
       </ul>
     {/if}
 
+    <button class="second" onclick={() => (help = true)}>How it works</button>
+
     {#if install.offer === 'button'}
       <button class="second" onclick={() => install.ask()}>Install the app</button>
     {:else if install.offer === 'steps'}
@@ -69,6 +73,8 @@
     {/if}
   </section>
 </main>
+
+{#if help}<HowItWorks onclose={() => (help = false)} />{/if}
 
 <style>
   main { min-height: 100%; display: grid; grid-template-rows: auto 1fr; }
