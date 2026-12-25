@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "target": "ESNext", "module": "ESNext", "moduleResolution": "bundler",
+    "lib": ["ESNext"],
+    "types": ["./.cloudflare/types/index.d.ts", "@cloudflare/vitest-plugin/types"],
+    "allowImportingTsExtensions": true, "strict": true, "noEmit": true, "skipLibCheck": true, "verbatimModuleSyntax": true
+  },
+  "include": ["cloudflare.config.ts", "worker", "shared", "test"]
+}
