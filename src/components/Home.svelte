@@ -72,11 +72,11 @@
 
 <style>
   main { min-height: 100%; display: grid; grid-template-rows: auto 1fr; }
-  header { background: var(--sun); color: var(--sun-ink); padding: calc(28px + env(safe-area-inset-top)) var(--gutter) 32px; }
+  header { background: var(--sun); color: var(--sun-ink); padding: calc(28px + env(safe-area-inset-top)) var(--side) 32px; }
   img { width: 190px; margin: -22px 0 0 -34px; display: block; }
   h1 { font-size: clamp(38px, 12vw, 52px); font-stretch: 118%; font-weight: 820; line-height: 1; letter-spacing: -.02em; }
   header p { margin-top: 12px; font-size: 18px; max-width: 28ch; }
-  section { padding: 24px var(--gutter) calc(32px + env(safe-area-inset-bottom)); width: 100%; max-width: 520px; }
+  section { padding: 24px var(--side) calc(32px + env(safe-area-inset-bottom)); }
   #code { text-transform: uppercase; }
   #code::placeholder { color: var(--soft); opacity: .7; }
   details { border-radius: 14px; background: var(--raised); padding: 0 18px; }

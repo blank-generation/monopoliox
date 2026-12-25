@@ -194,10 +194,10 @@
 {/if}
 
 <style>
-  .lost { padding: calc(48px + env(safe-area-inset-top)) var(--gutter); max-width: 520px; }
+  .lost { padding: calc(48px + env(safe-area-inset-top)) var(--side); }
   .lost h1 { font-size: 36px; line-height: 1.05; }
   .table { height: 100%; display: grid; grid-template-rows: auto auto 1fr; }
-  header { position: relative; overflow: hidden; background: var(--mine); color: #fff; padding: calc(12px + env(safe-area-inset-top)) var(--gutter) 24px; transition: background .25s; }
+  header { position: relative; overflow: hidden; background: var(--mine); color: #fff; padding: calc(12px + env(safe-area-inset-top)) var(--side) 24px; transition: background .25s; }
   .bar { display: flex; align-items: center; gap: 12px; position: relative; z-index: 1; }
   .invite { min-height: 44px; padding: 0 14px; border-radius: 12px; background: rgb(0 0 0 / .28); font-weight: 650; }
   .invite span { margin-right: 6px; letter-spacing: .04em; }
@@ -205,9 +205,9 @@
   .name { margin-top: 26px; font-size: 19px; font-weight: 600; position: relative; z-index: 1; }
   .big { font-size: clamp(44px, 16vw, 72px); font-weight: 800; line-height: 1; letter-spacing: -.02em; position: relative; z-index: 1; text-shadow: 0 1px 12px var(--mine); }
   .words { font-size: 40px; max-width: 58%; }
-  .giant { position: absolute; right: -28px; top: 8px; font-size: 168px; line-height: 1; transform: rotate(-10deg); }
+  .giant { position: absolute; right: calc(var(--side) - 48px); top: 8px; font-size: 168px; line-height: 1; transform: rotate(-10deg); }
   main { grid-row: 3; overflow-y: auto; overscroll-behavior: contain; }
-  main > :global(section) { padding: 20px var(--gutter) calc(28px + env(safe-area-inset-bottom)); max-width: 620px; margin-inline: auto; }
+  main > :global(section) { padding: 20px var(--side) calc(28px + env(safe-area-inset-bottom)); }
   .waiting { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 14px; border-radius: 14px; background: var(--sun); color: var(--sun-ink); }
   .request { padding: 16px; border-radius: 18px; background: var(--sun); color: var(--sun-ink); display: grid; gap: 12px; font-size: 19px; }
   .request .soft { color: inherit; }
@@ -222,11 +222,11 @@
   .switch input::after { content: ''; position: absolute; inset: 4px auto auto 4px; width: 26px; height: 26px; border-radius: 50%; background: #fff; transition: translate .15s; }
   .switch input:checked { background: #157347; }
   .switch input:checked::after { translate: 22px; }
-  nav { display: flex; border-bottom: 1px solid var(--line); background: var(--bg); padding: 6px var(--gutter); gap: 6px; }
+  nav { display: flex; border-bottom: 1px solid var(--line); background: var(--bg); padding: 6px var(--side); gap: 6px; }
   nav button { flex: 1; min-height: 48px; border-radius: 12px; font-weight: 650; color: var(--soft); }
   nav [aria-current] { color: var(--ink); background: var(--raised); }
   .badge { display: inline-block; min-width: 24px; margin-left: 7px; padding: 0 7px; border-radius: 12px; background: var(--sun); color: var(--sun-ink); font-size: 15px; line-height: 24px; }
-  .toasts { position: fixed; inset: auto var(--gutter) calc(20px + env(safe-area-inset-bottom)); display: grid; gap: 8px; max-width: 480px; margin-inline: auto; pointer-events: none; }
+  .toasts { position: fixed; inset: auto var(--side) calc(20px + env(safe-area-inset-bottom)); display: grid; gap: 8px; pointer-events: none; }
   .toasts p { display: flex; justify-content: space-between; gap: 16px; padding: 13px 16px; border-radius: 14px; background: var(--ink); color: var(--bg); font-weight: 600; box-shadow: 0 6px 20px rgb(0 0 0 / .25); animation: pop .2s ease-out; }
   .toasts .in { background: #157347; color: #fff; }
   .toasts .error { background: #b3261e; color: #fff; }

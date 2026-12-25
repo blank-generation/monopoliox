@@ -12,6 +12,8 @@
   --button: light-dark(#17151f, #f5f4f8);
   --button-ink: light-dark(#ffffff, #17151f);
   --gutter: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));
+  /* For full-width areas: keeps their content in one centred column on big screens. */
+  --side: max(var(--gutter), calc((100% - 560px) / 2));
 }
 * { box-sizing: border-box; min-width: 0; }
 html, body, #app { height: 100%; }

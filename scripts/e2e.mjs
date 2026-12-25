@@ -118,6 +118,19 @@ await shot(ben, '8-bank-dark');
 await ana.getByText('Ben is the banker now').waitFor();
 assert.equal(await ana.getByRole('navigation').getByRole('button', { name: /^Bank/ }).count(), 0);
 
+// On a big screen everything sits in one centred column.
+const desk = { width: 1440, height: 850 };
+await ben.setViewportSize(desk);
+const nav = await ben.getByRole('navigation').getByRole('button').first().boundingBox();
+assert.equal(Math.round(nav.x), (desk.width - 560) / 2);
+await shot(ben, '8b-desktop-bank');
+const { page: big } = await phone('desktop', { ...devices['Desktop Chrome'], viewport: desk });
+await big.goto(base);
+await shot(big, '8c-desktop-home');
+await big.goto(`${base}/new`);
+await shot(big, '8d-desktop-new');
+await ben.setViewportSize({ width: 390, height: 664 });
+
 // The private link moves Ben to a second phone.
 await ben.getByRole('button', { name: /Invite players/ }).click();
 await ben.getByRole('button', { name: 'Move to another phone' }).click();

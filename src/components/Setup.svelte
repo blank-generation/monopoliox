@@ -108,11 +108,11 @@
 </main>
 
 <style>
-  header { position: relative; overflow: hidden; background: var(--mine); color: #fff; padding: calc(12px + env(safe-area-inset-top)) var(--gutter) 24px; transition: background .25s; }
+  header { position: relative; overflow: hidden; background: var(--mine); color: #fff; padding: calc(12px + env(safe-area-inset-top)) var(--side) 24px; transition: background .25s; }
   h1 { font-size: 40px; font-stretch: 116%; font-weight: 800; line-height: 1.05; margin-top: 8px; position: relative; z-index: 1; }
   header p { margin-top: 8px; max-width: 24ch; position: relative; z-index: 1; }
-  .giant { position: absolute; right: -24px; top: 12px; font-size: 140px; line-height: 1; transform: rotate(-10deg); }
-  form, section { padding: 24px var(--gutter) calc(32px + env(safe-area-inset-bottom)); max-width: 520px; gap: 22px; }
+  .giant { position: absolute; right: calc(var(--side) - 44px); top: 12px; font-size: 140px; line-height: 1; transform: rotate(-10deg); }
+  form, section { padding: 24px var(--side) calc(32px + env(safe-area-inset-bottom)); gap: 22px; }
   .check { display: flex; gap: 12px; align-items: start; font-weight: 650; }
   .check input { width: 24px; height: 24px; margin: 0; flex: none; accent-color: var(--ink); }
   small { display: block; font-size: 15px; font-weight: 450; }
